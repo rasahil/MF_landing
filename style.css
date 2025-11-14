@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;700&display=swap');
+
+:root {
+    --primary-teal: #2a9d8f;
+    --dark-blue-bg: #1c252e;
+    --card-bg: #24313d;
+    --light-text: #e0e0e0;
+    --glow-color: rgba(42, 157, 143, 0.8);
+    --transition-speed-slow: 0.8s;
+    --transition-speed-fast: 0.4s;
+}
+
+body {
+    background-color: var(--dark-blue-bg);
+    color: var(--light-text);
+    font-family: 'Orbitron', sans-serif;
+    margin: 0;
+    padding-bottom: 150px;
+    overflow-x: hidden;
+}
+
+/* --- Particle & Layering --- */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    background: linear-gradient(135deg, #0a192f 0%, #1c252e 100%);
+}
+
+.logo-container,
+.main-content,
+.corner-nav,
+#dock-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Logo & Headings with WAVE animation --- */
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 45vh;
+    text-align: center;
+}
+
+#main-logo {
+    width: 380px;
+    transition: transform var(--transition-speed-slow) cubic-bezier(0.4, 0, 0.2, 1), opacity var(--transition-speed-slow) ease;
+    z-index: 2;
+}
+
+.headings-container {
+    margin-top: 25px;
+}
+
+.anim-text {
+    margin: 5px 0;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+h1.anim-text {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 0 15px #00ffff;
+}
+
+h3.anim-text {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #00ffff;
+}
+
+.wave-text span {
+    position: relative;
+    display: inline-block;
+}
+
+/* --- Content (Bootstrap handles layout) --- */
+.content-block {
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.content-block.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.content-image {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.content-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+.content-text h2 {
+    font-size: 2.2rem;
+    color: var(--primary-teal);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.content-text li {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    padding-left: 25px;
+    position: relative;
+    font-family: 'Inter', sans-serif;
+}
+
+.content-text li::before {
+    content: '✓';
+    color: var(--primary-teal);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* --- Corner Nav --- */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        text-shadow: 0 0 8px rgba(42, 157, 143, 0.5);
+    }
+
+    50% {
+        text-shadow: 0 0 20px rgba(42, 157, 143, 1);
+    }
+}
+
+.corner-nav {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 999;
+}
+
+.corner-icon {
+    font-size: 24px;
+    color: #8899a6;
+    transition: all 0.2s ease;
+}
+
+.corner-icon:hover {
+    color: var(--primary-teal);
+    transform: scale(1.2);
+}
+
+.corner-icon:nth-child(2) {
+    animation: pulse-glow 3s infinite ease-in-out;
+}
+
+/* --- ROBUST CSS DOCK MENU --- */
+#dock-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+.dock {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    font-size: 28px;
+    z-index: 10;
+    cursor: pointer;
+    transition: all var(--transition-speed-fast) ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--light-text);
+}
+
+.arc-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1px;
+    height: 1px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: width 0.1s, height 0.1s;
+}
+
+.arc-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -27px;
+    width: 54px;
+    height: 54px;
+    font-size: 22px;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    opacity: 0;
+    transform: translateY(0) scale(0.2);
+    transition: all var(--transition-speed-fast) cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--light-text);
+    text-decoration: none;
+    pointer-events: none;
+}
+
+.dock.expanded .arc-container {
+    width: 250px;
+    height: 250px;
+    pointer-events: auto;
+}
+
+.dock.expanded .home-icon {
+    transform: rotate(-90deg);
+    box-shadow: 0 0 35px var(--glow-color);
+}
+
+.dock.expanded .arc-icon {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.dock.expanded .arc-icon:hover {
+    transform: var(--base-transform, translateY(0)) scale(1.3);
+    color: white;
+    border-color: var(--primary-teal);
+    box-shadow: 0 0 20px var(--glow-color);
+}
+
+.dock.expanded .arc-icon:nth-child(1) {
+    --base-transform: rotate(-90deg) translateY(-110px) rotate(90deg);
+    transform: var(--base-transform) scale(1);
+    transition-delay: 0s;
+}
+
+.dock.expanded .arc-icon:nth-child(2) {
+    --base-transform: rotate(-54deg) translateY(-110px) rotate(54deg);
+    transform: var(--base-transform) scale(1);
+    transition-delay: 0.05s;
+}
+
+.dock.expanded .arc-icon:nth-child(3) {
+    --base-transform: rotate(-18deg) translateY(-110px) rotate(18deg);
+    transform: var(--base-transform) scale(1);
+    transition-delay: 0.1s;
+}
+
+.dock.expanded .arc-icon:nth-child(4) {
+    --base-transform: rotate(18deg) translateY(-110px) rotate(-18deg);
+    transform: var(--base-transform) scale(1);
+    transition-delay: 0.15s;
+}
+
+.dock.expanded .arc-icon:nth-child(5) {
+    --base-transform: rotate(54deg) translateY(-110px) rotate(-54deg);
+    transform: var(--base-transform) scale(1);
+    transition-delay: 0.2s;
+}
+
+.dock.expanded .arc-icon:nth-child(6) {
+    --base-transform: rotate(90deg) translateY(-110px) rotate(-90deg);
+    transform: var(--base-transform) scale(1);
+    transition-delay: 0.25s;
+}
+
+body.scrolled #main-logo {
+    opacity: 0;
+}
+
+body.scrolled .home-icon {
+    background-size: 70%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+body.scrolled .home-icon i {
+    opacity: 0;
+}
+
+@media (max-width: 768px) {
+    #main-logo {
+        width: 250px;
+    }
+
+    h1.anim-text {
+        font-size: 2rem;
+    }
+
+    h3.anim-text {
+        font-size: 1rem;
+    }
+
+    /* NEW: Responsive styles for the navigation dock */
+    .home-icon {
+        width: 60px;
+        /* Smaller main button */
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .arc-icon {
+        width: 44px;
+        /* Smaller arc icons */
+        height: 44px;
+        font-size: 18px;
+        margin: -22px;
+        /* Half of new width/height */
+    }
+
+    .dock.expanded .arc-container {
+        width: 200px;
+        /* Smaller container for the arc */
+        height: 200px;
+    }
+
+    /* Adjust the arc radius for the smaller screen */
+    .dock.expanded .arc-icon:nth-child(1) {
+        --base-transform: rotate(-90deg) translateY(-85px) rotate(90deg);
+    }
+
+    .dock.expanded .arc-icon:nth-child(2) {
+        --base-transform: rotate(-54deg) translateY(-85px) rotate(54deg);
+    }
+
+    .dock.expanded .arc-icon:nth-child(3) {
+        --base-transform: rotate(-18deg) translateY(-85px) rotate(18deg);
+    }
+
+    .dock.expanded .arc-icon:nth-child(4) {
+        --base-transform: rotate(18deg) translateY(-85px) rotate(-18deg);
+    }
+
+    .dock.expanded .arc-icon:nth-child(5) {
+        --base-transform: rotate(54deg) translateY(-85px) rotate(-54deg);
+    }
+
+    .dock.expanded .arc-icon:nth-child(6) {
+        --base-transform: rotate(90deg) translateY(-85px) rotate(-90deg);
+    }
+}
